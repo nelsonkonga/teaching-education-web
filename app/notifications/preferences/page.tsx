@@ -15,9 +15,8 @@ export default async function PagePreferencesNotification() {
   try {
     initialPrefs = await preferences();
   } catch {
-    // ⚠ Endpoint PUT /api/plateforme/notifications/preferences/{modele} non confirmé dans
-    // plateforme.yaml — documenté dans plateforme-facades.md uniquement. Si l'API renvoie 404,
-    // le composant client affichera l'interface avec les valeurs par défaut (email actif).
+    // ⚠ GET /api/plateforme/notifications/preferences existe dans teaching-education-api
+    // mais n'est pas encore dans plateforme.yaml — voir docs/MISSING_APIS_M9.md.
   }
 
   return (
@@ -31,7 +30,7 @@ export default async function PagePreferencesNotification() {
             className="flex items-center gap-2 rounded-[var(--radius)] border border-line px-3 py-2 text-sm font-medium hover:bg-surface"
           >
             <ArrowLeft className="size-4" aria-hidden />
-            Retour
+            {p.retour}
           </Link>
         }
       />

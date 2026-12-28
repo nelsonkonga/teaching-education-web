@@ -17,9 +17,9 @@ import type { Notification, ModeleNotification, PreferenceNotification } from ".
 
 /**
  * Cloche avec badge de non-lues. S'auto-rafraîchit toutes les 60 s.
- * Fallback polling si le temps-réel n'est pas disponible.
+ * Fallback polling (60 s) si le temps-réel est indisponible ou déconnecté.
  */
-export function ClochNotifications() {
+export function ClocheNotifications() {
   const { t } = useTraduction();
   const p = t.plateforme.notifications;
   const [nonLues, setNonLues] = useState<number | null>(null);
@@ -35,6 +35,11 @@ export function ClochNotifications() {
       // Silencieux : l'API peut être indisponible au démarrage
     }
   }, []);
+
+  // Connexion temps réel : rafraîchit le compteur à chaque message reçu.
+  // useConnexionTempsReel gère la reconnexion automatique ; le polling de 60 s
+  // ci-dessous reste le fallback quand le WS est indisponible ou déconnecté.
+  useConnexionTempsReel(charger);
 
   useEffect(() => {
     charger();
@@ -73,7 +78,7 @@ type PropsListe = {
 };
 
 export function ListeNotifications({ initialNotifications = [] }: PropsListe) {
-  const { t } = useTraduction();
+  const { t, langue } = useTraduction();
   const p = t.plateforme.notifications;
   const avecInit = initialNotifications.length > 0;
   const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
@@ -143,7 +148,7 @@ export function ListeNotifications({ initialNotifications = [] }: PropsListe) {
           <div className="min-w-0 flex-1">
             <p className={`text-sm font-medium ${!n.lue ? "font-semibold" : ""}`}>{n.titre}</p>
             {n.corps && <p className="mt-0.5 text-sm text-ink-2">{n.corps}</p>}
-            <p className="mt-1 text-xs text-ink-2">{formatDate(n.creeLe)}</p>
+            <p className="mt-1 text-xs text-ink-2">{formatDate(n.creeLe, langue)}</p>
           </div>
           <button
             onClick={() => basculerLecture(n)}
@@ -165,8 +170,9 @@ export function ListeNotifications({ initialNotifications = [] }: PropsListe) {
   );
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleString("fr-FR", {
+function formatDate(iso: string, langue: string) {
+  const locale = langue === "en" ? "en-GB" : "fr-FR";
+  return new Date(iso).toLocaleString(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -289,7 +295,7 @@ export type ConnexionTempsReel = {
  * Hook de connexion WebSocket temps réel pour les notifications.
  * Récupère un ticket via notre API, ouvre le WS Kernel, puis invoque `onMessage`
  * à la réception de chaque événement. Se reconnecte automatiquement après une
- * déconnexion. Polling de secours (toutes les 60 s) déjà géré par ClochNotifications.
+ * déconnexion. Polling de secours (toutes les 60 s) déjà géré par ClocheNotifications.
  */
 export function useConnexionTempsReel(
   onMessage: () => void
@@ -339,7 +345,7 @@ export function useConnexionTempsReel(
           ws.onerror = () => ws.close();
         })
         .catch(() => {
-          // Fallback : le polling toutes les 60 s de ClochNotifications prend le relais.
+          // Fallback : le polling toutes les 60 s de ClocheNotifications prend le relais.
         });
     }
 

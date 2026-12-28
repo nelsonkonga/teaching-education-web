@@ -17,6 +17,7 @@ export const plateforme: Dictionnaire["plateforme"] = {
   preferences: {
     titre: "Notification preferences",
     description: "Choose for each event type whether you want to receive an email.",
+    retour: "Back",
     activerEmail: (libelle: string) => `Enable emails for "${libelle}"`,
     desactiverEmail: (libelle: string) => `Disable emails for "${libelle}"`,
     modeles: {
@@ -43,23 +44,40 @@ export const plateforme: Dictionnaire["plateforme"] = {
       levee: "Lifted",
       boutonLever: "Lift",
       enCoursLevee: "Lifting…",
+      aucune: "No suspensions registered.",
+      colonnes: {
+        utilisateur: "User",
+        motif: "Reason",
+        depuis: "Since",
+        etat: "Status",
+        action: "Action",
+      },
       erreurs: {
         utilisateurId: "The user identifier is required.",
         motif: "The reason is required.",
       },
     },
     parametre: {
+      titre: "Platform settings",
       cle: "Key",
       valeur: "Value",
       bouton: "Save",
       enCours: "Saving…",
       modifie: "Modified on",
+      aucun: "No settings configured.",
     },
     support: {
       titre: "Support access",
       description: "Access requests from platform administrators to an institution's data.",
       fermer: "Close",
       fermetureEnCours: "Closing…",
+      aucune: "No access requests in progress.",
+      colonnes: {
+        demandeur: "Requester",
+        institution: "Institution",
+        etat: "Status",
+        action: "Action",
+      },
       etats: {
         EN_ATTENTE: "Pending",
         ACCEPTE: "Accepted",
@@ -71,6 +89,7 @@ export const plateforme: Dictionnaire["plateforme"] = {
     journal: {
       titre: "Action log",
       description: "History of sensitive actions performed on the platform.",
+      aucune: "No actions logged.",
       acteur: "Actor",
       action: "Action",
       cible: "Target",

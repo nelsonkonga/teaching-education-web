@@ -74,7 +74,7 @@ export function FormulaireSuspension() {
 // ------------------------------------------------------------------ Tableau des suspensions
 
 export function LigneSuspension({ suspension }: { suspension: Suspension }) {
-  const { t } = useTraduction();
+  const { t, langue } = useTraduction();
   const a = t.plateforme.admin;
   const [etat, action, enCours] = useActionState<EtatSimpleAdmin>(
     actionLeverSuspension.bind(null, suspension.id),
@@ -86,7 +86,7 @@ export function LigneSuspension({ suspension }: { suspension: Suspension }) {
       <td className="py-3 pr-4 font-mono text-xs">{suspension.utilisateurId}</td>
       <td className="py-3 pr-4">{suspension.motif}</td>
       <td className="py-3 pr-4 text-ink-2">
-        {new Date(suspension.debut).toLocaleDateString("fr-FR")}
+        {new Date(suspension.debut).toLocaleDateString(langue === "en" ? "en-GB" : "fr-FR")}
       </td>
       <td className="py-3 pr-4">
         <span
@@ -125,7 +125,7 @@ export function LigneSuspension({ suspension }: { suspension: Suspension }) {
 // ------------------------------------------------------------------ Paramètres
 
 export function LigneParametre({ parametre }: { parametre: Parametre }) {
-  const { t } = useTraduction();
+  const { t, langue } = useTraduction();
   const a = t.plateforme.admin;
   const [etat, action, enCours] = useActionState<EtatParametre, FormData>(
     actionMettreAJourParametre,
@@ -157,7 +157,7 @@ export function LigneParametre({ parametre }: { parametre: Parametre }) {
       </td>
       <td className="py-3 text-xs text-ink-2">
         {parametre.modifieLe
-          ? new Date(parametre.modifieLe).toLocaleDateString("fr-FR")
+          ? new Date(parametre.modifieLe).toLocaleDateString(langue === "en" ? "en-GB" : "fr-FR")
           : "—"}
       </td>
     </tr>

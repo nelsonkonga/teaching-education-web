@@ -1,14 +1,9 @@
-import { redirect } from "next/navigation";
 import { EnTetePage, Panneau } from "@/components/commun/elements";
 import { parametres } from "@/features/plateforme/api-plateforme";
 import { LigneParametre } from "@/features/plateforme/composants-admin";
 import { traductions } from "@/i18n/serveur";
-import { moi } from "@/session/serveur";
 
 export default async function PageParametres() {
-  const utilisateur = await moi();
-  if (!utilisateur.rolesPlateforme.includes("ADMINISTRATEUR")) redirect("/campus");
-
   const t = await traductions();
   const a = t.plateforme.admin;
 
@@ -23,12 +18,12 @@ export default async function PageParametres() {
   return (
     <div className="space-y-6">
       <EnTetePage
-        titre={a.parametre.cle + " / " + a.parametre.valeur}
+        titre={a.parametre.titre}
         description={a.description}
       />
       <Panneau as="section">
         {listeParametres.length === 0 ? (
-          <p className="text-sm text-ink-2">Aucun paramètre configuré.</p>
+          <p className="text-sm text-ink-2">{a.parametre.aucun}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">

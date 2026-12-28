@@ -1,15 +1,11 @@
-import { redirect } from "next/navigation";
 import { EnTetePage, Panneau } from "@/components/commun/elements";
 import { journal } from "@/features/plateforme/api-plateforme";
-import { traductions } from "@/i18n/serveur";
-import { moi } from "@/session/serveur";
+import { langueCourante, traductions } from "@/i18n/serveur";
 
 export default async function PageJournal() {
-  const utilisateur = await moi();
-  if (!utilisateur.rolesPlateforme.includes("ADMINISTRATEUR")) redirect("/campus");
-
-  const t = await traductions();
+  const [t, langue] = await Promise.all([traductions(), langueCourante()]);
   const j = t.plateforme.admin.journal;
+  const locale = langue === "en" ? "en-GB" : "fr-FR";
 
   let entrees: Awaited<ReturnType<typeof journal>>["elements"] = [];
   try {
@@ -24,7 +20,7 @@ export default async function PageJournal() {
       <EnTetePage titre={j.titre} description={j.description} />
       <Panneau as="section">
         {entrees.length === 0 ? (
-          <p className="text-sm text-ink-2">Aucune action journalisée.</p>
+          <p className="text-sm text-ink-2">{j.aucune}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -41,7 +37,7 @@ export default async function PageJournal() {
                 {entrees.map((e) => (
                   <tr key={e.id} className="border-b border-line text-sm">
                     <td className="py-3 pr-4 text-xs text-ink-2 whitespace-nowrap">
-                      {new Date(e.creeLe).toLocaleString("fr-FR", {
+                      {new Date(e.creeLe).toLocaleString(locale, {
                         day: "numeric",
                         month: "short",
                         year: "numeric",

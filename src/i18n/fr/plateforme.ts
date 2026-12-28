@@ -15,6 +15,7 @@ export const plateforme = {
   preferences: {
     titre: "Préférences de notification",
     description: "Choisissez pour chaque type d'événement si vous souhaitez recevoir un e-mail.",
+    retour: "Retour",
     activerEmail: (libelle: string) => `Activer les e-mails pour « ${libelle} »`,
     desactiverEmail: (libelle: string) => `Désactiver les e-mails pour « ${libelle} »`,
     modeles: {
@@ -41,23 +42,40 @@ export const plateforme = {
       levee: "Levée",
       boutonLever: "Lever",
       enCoursLevee: "Levée…",
+      aucune: "Aucune suspension enregistrée.",
+      colonnes: {
+        utilisateur: "Utilisateur",
+        motif: "Motif",
+        depuis: "Depuis",
+        etat: "État",
+        action: "Action",
+      },
       erreurs: {
         utilisateurId: "L'identifiant utilisateur est requis.",
         motif: "Le motif est requis.",
       },
     },
     parametre: {
+      titre: "Paramètres de la plateforme",
       cle: "Clé",
       valeur: "Valeur",
       bouton: "Enregistrer",
       enCours: "Enregistrement…",
       modifie: "Modifié le",
+      aucun: "Aucun paramètre configuré.",
     },
     support: {
       titre: "Accès support",
       description: "Demandes d'accès des administrateurs de la plateforme aux données d'une institution.",
       fermer: "Fermer",
       fermetureEnCours: "Fermeture…",
+      aucune: "Aucune demande d'accès en cours.",
+      colonnes: {
+        demandeur: "Demandeur",
+        institution: "Institution",
+        etat: "État",
+        action: "Action",
+      },
       etats: {
         EN_ATTENTE: "En attente",
         ACCEPTE: "Accepté",
@@ -69,6 +87,7 @@ export const plateforme = {
     journal: {
       titre: "Journal des actions",
       description: "Historique des actions sensibles réalisées sur la plateforme.",
+      aucune: "Aucune action journalisée.",
       acteur: "Acteur",
       action: "Action",
       cible: "Cible",

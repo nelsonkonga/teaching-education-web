@@ -1,14 +1,9 @@
-import { redirect } from "next/navigation";
 import { EnTetePage, Panneau, TitrePanneau } from "@/components/commun/elements";
 import { suspensions } from "@/features/plateforme/api-plateforme";
 import { FormulaireSuspension, LigneSuspension } from "@/features/plateforme/composants-admin";
 import { traductions } from "@/i18n/serveur";
-import { moi } from "@/session/serveur";
 
 export default async function PageSuspensions() {
-  const utilisateur = await moi();
-  if (!utilisateur.rolesPlateforme.includes("ADMINISTRATEUR")) redirect("/campus");
-
   const t = await traductions();
   const a = t.plateforme.admin;
 
@@ -34,17 +29,17 @@ export default async function PageSuspensions() {
       <Panneau as="section">
         <TitrePanneau>{a.suspension.titre} — liste</TitrePanneau>
         {listeSuspensions.length === 0 ? (
-          <p className="text-sm text-ink-2">Aucune suspension enregistrée.</p>
+          <p className="text-sm text-ink-2">{a.suspension.aucune}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-line text-xs font-semibold uppercase text-ink-2">
-                  <th className="pb-2 pr-4">Utilisateur</th>
-                  <th className="pb-2 pr-4">Motif</th>
-                  <th className="pb-2 pr-4">Depuis</th>
-                  <th className="pb-2 pr-4">État</th>
-                  <th className="pb-2">Action</th>
+                  <th className="pb-2 pr-4">{a.suspension.colonnes.utilisateur}</th>
+                  <th className="pb-2 pr-4">{a.suspension.colonnes.motif}</th>
+                  <th className="pb-2 pr-4">{a.suspension.colonnes.depuis}</th>
+                  <th className="pb-2 pr-4">{a.suspension.colonnes.etat}</th>
+                  <th className="pb-2">{a.suspension.colonnes.action}</th>
                 </tr>
               </thead>
               <tbody>
